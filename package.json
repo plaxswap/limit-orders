@@ -1,0 +1,26 @@
+{
+  "name": "swap-orders-lib",
+  "description": "Gelato Network orders library",
+  "main": "index.js",
+  "author": "Gelato Network",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "devDependencies": {
+    "husky": "^7.0.0",
+    "lerna": "^4.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "lerna bootstrap",
+    "publish:lerna": "lerna publish",
+    "publish:lerna:next": "lerna publish --dist-tag next",
+    "clean": "lerna clean --yes && lerna exec -- rimraf yarn.lock dist/ .rts2_cache_{cjs,esm}/",
+    "build": "lerna run build",
+    "start": "lerna run --parallel --no-bail start -- --noClean",
+    "lint": "lerna run lint --parallel",
+    "test": "lerna run test --parallel",
+    "prepare": "husky install"
+  }
+}
